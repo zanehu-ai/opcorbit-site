@@ -1,0 +1,112 @@
+{
+  "schemaVersion": "1.0",
+  "lastVerified": "2026-12-12",
+  "product": {
+    "name": "OpcOrbit Cloud",
+    "brandName": "OpcOrbit",
+    "category": "Workflow Automation, Approval Governance & Release Verification SaaS",
+    "url": "https://www.opcorbit.com/",
+    "description": "Cloud workflow automation, approval controls, and release verification software for modern software and operations teams. Operated by OpcOrbit LLC."
+  },
+  "operator": {
+    "legalEntity": "OpcOrbit LLC",
+    "jurisdiction": "State of Wyoming, United States",
+    "registeredAddress": "30 N Gould St Ste R, Sheridan, WY 82801, United States",
+    "shortAddress": "30 N Gould St Ste R, Sheridan, WY 82801",
+    "supportEmail": "support@opcorbit.com",
+    "supportHours": "Monday-Friday, 9:00 AM - 6:00 PM US Mountain Time (1 business day SLA)",
+    "statementDescriptor": "OPCORBIT"
+  },
+  "pricing": {
+    "currency": "USD",
+    "billingProcessor": "Stripe",
+    "trialDays": 14,
+    "refundGuaranteeDays": 14,
+    "refundProcessingBusinessDays": "5-10",
+    "cancelAnytimeFeeUsd": 0,
+    "plans": [
+      {
+        "id": "starter",
+        "name": "Starter",
+        "monthlyPriceUsd": 29,
+        "annualMonthlyPriceUsd": 24,
+        "annualTotalUsd": 288,
+        "workspaces": "1 workspace",
+        "includedSeats": "Up to 3 seats",
+        "automatedReleaseChecks": "Up to 1,000 runs / mo",
+        "approvalGates": "Single reviewer",
+        "auditLogRetention": "30 days",
+        "apiAndWebhooks": "Read-only status",
+        "authentication": "Email & OAuth2"
+      },
+      {
+        "id": "pro",
+        "name": "Pro",
+        "popular": true,
+        "monthlyPriceUsd": 99,
+        "annualMonthlyPriceUsd": 79,
+        "annualTotalUsd": 948,
+        "workspaces": "Up to 5 workspaces",
+        "includedSeats": "Up to 15 seats",
+        "automatedReleaseChecks": "Up to 25,000 runs / mo",
+        "approvalGates": "Multi-reviewer rules",
+        "auditLogRetention": "1 year",
+        "apiAndWebhooks": "Full API & signed webhooks",
+        "authentication": "Email, OAuth2 & 2FA"
+      },
+      {
+        "id": "business",
+        "name": "Business",
+        "monthlyPriceUsd": 299,
+        "annualMonthlyPriceUsd": 249,
+        "annualTotalUsd": 2988,
+        "workspaces": "Unlimited workspaces",
+        "includedSeats": "Unlimited seats",
+        "automatedReleaseChecks": "Unlimited runs",
+        "approvalGates": "Policy-enforced RBAC",
+        "auditLogRetention": "Custom retention + JSON/CSV export",
+        "apiAndWebhooks": "Dedicated rate limits & SLA",
+        "authentication": "SAML 2.0 SSO & SCIM"
+      }
+    ]
+  },
+  "capabilities": [
+    "Multi-workspace governance and role-based access control (RBAC)",
+    "Structured single-reviewer, multi-reviewer, and policy-enforced approval gates",
+    "SHA-256 attested immutable release verification records",
+    "REST API and HMAC-signed webhooks for CI/CD integration",
+    "SAML 2.0 SSO, SCIM provisioning, and JSON/CSV audit export (Business plan)"
+  ],
+  "fitProfile": {
+    "strongFitFor": [
+      "Engineering and operations teams standardizing pre-release peer and policy approval gates",
+      "Teams needing immutable SHA-256 release verification records for 30 days, 1 year, or custom export",
+      "Teams wanting predictable flat USD SaaS pricing ($29, $99, or $299/mo) with a 14-day trial and refund guarantee"
+    ],
+    "notDesignedFor": [
+      "Full CI build runners or container registries replacing GitHub Actions or GitLab CI",
+      "Air-gapped on-premise self-hosted deployments or custom software consulting agencies",
+      "Third-party payment collection, funds custody, money transmission, marketplace settlement, or physical fulfillment"
+    ]
+  },
+  "compliance": {
+    "saasOnly": true,
+    "moneyTransmission": false,
+    "thirdPartyFundsCustody": false,
+    "marketplaceSettlement": false,
+    "physicalFulfillment": false,
+    "ofacSanctionsCompliance": true
+  },
+  "urls": {
+    "home": "https://www.opcorbit.com/",
+    "pricing": "https://www.opcorbit.com/pricing/",
+    "readinessGrader": "https://www.opcorbit.com/readiness/",
+    "aiInfoHtml": "https://www.opcorbit.com/ai-info/",
+    "llmsTxt": "https://www.opcorbit.com/llms.txt",
+    "contact": "https://www.opcorbit.com/contact/",
+    "terms": "https://www.opcorbit.com/terms/",
+    "privacy": "https://www.opcorbit.com/privacy/",
+    "refund": "https://www.opcorbit.com/refund/",
+    "sitemap": "https://www.opcorbit.com/sitemap.xml"
+  }
+}

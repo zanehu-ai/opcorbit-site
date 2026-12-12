@@ -48,6 +48,16 @@ export function SiteFooter() {
                   Pricing
                 </Link>
               </li>
+              <li>
+                <Link href="/readiness/" className="hover:text-zinc-950 hover:underline underline-offset-4">
+                  Readiness Grader
+                </Link>
+              </li>
+              <li>
+                <Link href="/ai-info/" className="hover:text-zinc-950 hover:underline underline-offset-4">
+                  AI Info
+                </Link>
+              </li>
             </ul>
           </div>
 

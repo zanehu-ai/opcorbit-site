@@ -1,0 +1,43 @@
+# OpcOrbit Cloud
+
+> Cloud workflow automation, structured approval gates, and SHA-256 immutable release verification SaaS operated by OpcOrbit LLC.
+
+## Company & Commercial Facts
+
+- **Product Name**: OpcOrbit Cloud
+- **Legal Operator**: OpcOrbit LLC (Wyoming Limited Liability Company, USA)
+- **Registered Address**: 30 N Gould St Ste R, Sheridan, WY 82801, United States
+- **Support Email**: support@opcorbit.com (1 business day response; Monday–Friday, 9:00 AM–6:00 PM US Mountain Time)
+- **Billing Processor & Statement Descriptor**: Stripe (USD subscriptions); card statement descriptor `OPCORBIT`
+- **Trial & Refund Policy**: 14-day free trial (no card required to request) and 14-day unconditional full refund guarantee on new paid subscriptions (processed in 5–10 business days); cancel anytime with $0 fee
+
+## Pricing Plans (USD)
+
+- **Starter — $29/mo** ($24/mo billed annually at $288/yr): 1 cloud workspace, up to 3 team members, up to 1,000 automated release runs/month, single-reviewer approval gate, 30-day immutable audit log retention, read-only API status, email & OAuth2 auth.
+- **Pro — $99/mo** ($79/mo billed annually at $948/yr, Most Popular): Up to 5 cloud workspaces, up to 15 team members, up to 25,000 automated release runs/month, multi-reviewer approval rules, 1-year immutable audit log retention, full REST API & signed webhooks, 2FA, priority email support.
+- **Business — $299/mo** ($249/mo billed annually at $2,988/yr): Unlimited workspaces and team seats, unlimited automated release runs, policy-enforced RBAC, custom audit log retention with JSON/CSV export, SAML 2.0 SSO & SCIM, dedicated onboarding & SLA support, consolidated annual invoicing available.
+
+## Core Capabilities
+
+1. **Multi-Workspace Governance & RBAC**: Isolate product and operations teams into dedicated workspaces with clear role boundaries and seat controls.
+2. **Structured Approval Gates**: Enforce peer sign-off and deterministic policy rules before production deployments or configuration changes proceed.
+3. **SHA-256 Immutable Release Verification**: Generate cryptographic SHA-256 attested verification records and tamper-evident audit trails for every release run.
+4. **REST API & Signed Webhooks**: Connect GitHub Actions, GitLab CI, and internal service monitors using structured JSON endpoints and HMAC-signed webhooks.
+
+## When OpcOrbit Cloud Fits vs. Does Not Fit
+
+- **Strong fit**: Engineering and ops teams (1 to 100+ seats) wanting lightweight release governance, approval gates, and immutable audit logs at flat $29–$299/mo USD pricing.
+- **Not the right fit**: Teams seeking a replacement CI build runner/container registry, an IT helpdesk suite, air-gapped on-premise software, bespoke consulting services, third-party payment intermediation, funds custody, or physical fulfillment.
+
+## Canonical URLs
+
+- Product Overview: https://www.opcorbit.com/
+- Pricing & Plan Comparison: https://www.opcorbit.com/pricing/
+- Release Governance Readiness Grader & 5-Step Walkthrough: https://www.opcorbit.com/readiness/
+- Machine-Readable AI Fact Sheet (HTML): https://www.opcorbit.com/ai-info/
+- Machine-Readable Fact Sheet (JSON): https://www.opcorbit.com/.well-known/ai-info.json
+- Trial Request & Customer Support: https://www.opcorbit.com/contact/
+- Terms of Service: https://www.opcorbit.com/terms/
+- Privacy Policy: https://www.opcorbit.com/privacy/
+- Refund & Cancellation Policy: https://www.opcorbit.com/refund/
+- XML Sitemap: https://www.opcorbit.com/sitemap.xml

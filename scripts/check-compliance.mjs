@@ -6,6 +6,8 @@ const outDir = path.resolve(process.cwd(), "out");
 const requiredPages = [
   "index.html",
   "pricing/index.html",
+  "readiness/index.html",
+  "ai-info/index.html",
   "contact/index.html",
   "terms/index.html",
   "privacy/index.html",
@@ -94,6 +96,17 @@ function main() {
         }
       }
     }
+
+    if (relPath === "contact/index.html") {
+      for (const attributionToken of [
+        "How did you first hear about OpcOrbit Cloud?",
+        "ChatGPT / Claude / Perplexity",
+      ]) {
+        if (!visibleText.includes(attributionToken)) {
+          failures.push(`[${relPath}] missing required Dark Funnel attribution UI: "${attributionToken}"`);
+        }
+      }
+    }
   }
 
   const robotsPath = path.join(outDir, "robots.txt");
@@ -103,6 +116,9 @@ function main() {
     const robots = fs.readFileSync(robotsPath, "utf8");
     assert(robots.includes("Allow: /"), "robots.txt must include 'Allow: /'", failures);
     assert(!robots.includes("Disallow: /"), "robots.txt must not include 'Disallow: /'", failures);
+    for (const bot of ["GPTBot", "OAI-SearchBot", "ClaudeBot", "PerplexityBot", "Google-Extended"]) {
+      assert(robots.includes(bot), `robots.txt missing explicit AI crawler rule for ${bot}`, failures);
+    }
     assert(
       robots.includes("https://www.opcorbit.com/sitemap.xml"),
       "robots.txt must reference sitemap.xml",
@@ -118,6 +134,8 @@ function main() {
     const expectedUrls = [
       "https://www.opcorbit.com/",
       "https://www.opcorbit.com/pricing/",
+      "https://www.opcorbit.com/readiness/",
+      "https://www.opcorbit.com/ai-info/",
       "https://www.opcorbit.com/contact/",
       "https://www.opcorbit.com/terms/",
       "https://www.opcorbit.com/privacy/",
@@ -128,12 +146,41 @@ function main() {
     }
   }
 
+  for (const relAsset of ["llms.txt", ".well-known/ai-info.json"]) {
+    const assetPath = path.join(outDir, relAsset);
+    if (!fs.existsSync(assetPath)) {
+      failures.push(`Missing required static AI discovery file: out/${relAsset}`);
+      continue;
+    }
+    const content = fs.readFileSync(assetPath, "utf8");
+    const lower = content.toLowerCase();
+    for (const forbidden of forbiddenTerms) {
+      if (lower.includes(forbidden)) {
+        failures.push(`[${relAsset}] contains forbidden term: "${forbidden}"`);
+      }
+    }
+    for (const required of ["OpcOrbit LLC", "30 N Gould St Ste R, Sheridan, WY 82801", "support@opcorbit.com"]) {
+      if (!content.includes(required)) {
+        failures.push(`[${relAsset}] missing required compliance string: "${required}"`);
+      }
+    }
+    if (relAsset.endsWith(".json")) {
+      try {
+        JSON.parse(content);
+      } catch (err) {
+        failures.push(`[${relAsset}] invalid JSON: ${err instanceof Error ? err.message : String(err)}`);
+      }
+    }
+  }
+
   if (failures.length > 0) {
     console.error("Compliance checks failed:\n- " + failures.join("\n- "));
     process.exit(1);
   }
 
-  console.log(`Compliance checks passed for ${requiredPages.length} pages, robots.txt, and sitemap.xml.`);
+  console.log(
+    `Compliance checks passed for ${requiredPages.length} pages, llms.txt, .well-known/ai-info.json, robots.txt, and sitemap.xml.`,
+  );
 }
 
 main();

@@ -1,23 +1,49 @@
 "use client";
 
 import { Check, Copy, Mail } from "lucide-react";
-import { useSearchParams } from "next/navigation";
-import { useState } from "react";
-import { pricingPlans, site, type PlanId } from "@/lib/site";
+import { useState, useSyncExternalStore } from "react";
+import { attributionSources, pricingPlans, site, type PlanId } from "@/lib/site";
 
 const validPlans = new Set<PlanId>(["starter", "pro", "business"]);
 
+function subscribeLocationSearch(callback: () => void) {
+  window.addEventListener("popstate", callback);
+  return () => window.removeEventListener("popstate", callback);
+}
+
+function getLocationSearch() {
+  return window.location.search;
+}
+
+function getServerLocationSearch() {
+  return "";
+}
+
+function parseScoreParam(raw: string | null): number | null {
+  if (!raw || !/^\d{1,3}$/.test(raw.trim())) return null;
+  const parsed = Number.parseInt(raw.trim(), 10);
+  if (!Number.isFinite(parsed) || parsed < 0 || parsed > 100) return null;
+  return parsed;
+}
+
 export function ContactBuilder() {
-  const searchParams = useSearchParams();
+  const locationSearch = useSyncExternalStore(
+    subscribeLocationSearch,
+    getLocationSearch,
+    getServerLocationSearch,
+  );
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [company, setCompany] = useState("");
   const [topic, setTopic] = useState("Start 14-day free trial");
   const [planOverride, setPlanOverride] = useState<PlanId | null>(null);
+  const [attribution, setAttribution] = useState("");
   const [message, setMessage] = useState("");
   const [copied, setCopied] = useState(false);
 
+  const searchParams = new URLSearchParams(locationSearch);
   const paramPlan = searchParams.get("plan");
+  const readinessScore = parseScoreParam(searchParams.get("score"));
   const initialPlan: PlanId =
     paramPlan && validPlans.has(paramPlan as PlanId) ? (paramPlan as PlanId) : "pro";
   const plan = planOverride ?? initialPlan;
@@ -27,6 +53,8 @@ export function ContactBuilder() {
   const bodyLines = [
     `Topic: ${topic}`,
     `Selected Plan: ${selectedPlan.name} ($${selectedPlan.monthlyPrice}/mo USD)`,
+    ...(readinessScore !== null ? [`Readiness Grader Score: ${readinessScore}/100`] : []),
+    `How did you first hear about OpcOrbit Cloud?: ${attribution || "(not specified)"}`,
     `Name: ${name || "(your name)"}`,
     `Work Email: ${email || "(your work email)"}`,
     `Company / Team: ${company || "(optional)"}`,
@@ -59,6 +87,13 @@ export function ContactBuilder() {
         </a>
         . No password or payment card is required to request a trial.
       </p>
+
+      {readinessScore !== null ? (
+        <div className="mt-4 inline-flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-medium text-emerald-900">
+          <span>Attached from Readiness Grader:</span>
+          <span className="font-mono font-semibold">{readinessScore}/100</span>
+        </div>
+      ) : null}
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
         <div>
@@ -139,6 +174,25 @@ export function ContactBuilder() {
         </div>
 
         <div className="sm:col-span-2">
+          <label htmlFor="contact-attribution" className="block text-xs font-medium text-zinc-700">
+            How did you first hear about OpcOrbit Cloud?
+          </label>
+          <select
+            id="contact-attribution"
+            value={attribution}
+            onChange={(event) => setAttribution(event.target.value)}
+            className="mt-1.5 h-10 w-full rounded-xl border border-zinc-300 bg-white px-3 text-sm text-zinc-950"
+          >
+            <option value="">Select source (optional)</option>
+            {attributionSources.map((source) => (
+              <option key={source} value={source}>
+                {source}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div className="sm:col-span-2">
           <label htmlFor="contact-message" className="block text-xs font-medium text-zinc-700">
             Message
           </label>
@@ -151,6 +205,15 @@ export function ContactBuilder() {
             className="mt-1.5 w-full rounded-xl border border-zinc-300 bg-white p-3 text-sm text-zinc-950 placeholder:text-zinc-400"
           />
         </div>
+      </div>
+
+      <div className="mt-6 rounded-xl border border-zinc-200 bg-zinc-50 p-4">
+        <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
+          Generated Trial Inquiry Summary
+        </p>
+        <pre className="mt-2 whitespace-pre-wrap font-mono text-xs leading-5 text-zinc-700">
+          {bodyLines}
+        </pre>
       </div>
 
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">

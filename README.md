@@ -8,6 +8,10 @@ Official public website for **OpcOrbit Cloud**, operated by **OpcOrbit LLC** (`3
 | --- | --- |
 | `/` | OpcOrbit Cloud SaaS product overview, capabilities, pricing, and billing FAQ |
 | `/pricing/` | Monthly & annual USD subscription tiers (`$29`, `$99`, `$299`) and comparison |
+| `/readiness/` | Interactive Release Governance & Approval-Gate Readiness Grader and 5-step walkthrough |
+| `/ai-info/` | Machine-readable product & company fact sheet (HTML + JSON-LD) |
+| `/llms.txt` | Plain-text AI discovery summary for crawlers and assistants |
+| `/.well-known/ai-info.json` | Structured JSON product & compliance fact sheet |
 | `/contact/` | Customer & billing support (`support@opcorbit.com`) and 14-day trial requests |
 | `/terms/` | Terms of Service (Wyoming governing law, SaaS-only scope, OFAC compliance) |
 | `/privacy/` | Privacy Policy (Stripe PCI-DSS payment handling and customer data rights) |

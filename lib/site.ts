@@ -169,8 +169,67 @@ export const billingFaqs = [
 export const publicRoutes = [
   "/",
   "/pricing/",
+  "/readiness/",
+  "/ai-info/",
   "/contact/",
   "/terms/",
   "/privacy/",
   "/refund/",
+] as const;
+
+export const attributionSources = [
+  "ChatGPT / Claude / Perplexity",
+  "Google Search / AI Overview",
+  "LinkedIn / X",
+  "GitHub / Developer Community",
+  "Peer Referral",
+  "Other",
+] as const;
+
+export type AttributionSource = (typeof attributionSources)[number];
+
+export const fitComparisonRows = [
+  {
+    dimension: "Primary workflow",
+    fits: "Software and operations teams standardizing release checklists, peer or policy approval gates, and SHA-256 attested audit logs.",
+    doesNotFit:
+      "Teams replacing GitHub Actions or GitLab CI as a full container build runner, artifact registry, or broad IT helpdesk ticketing suite.",
+  },
+  {
+    dimension: "Team stage & budget",
+    fits: "Solo builders, startups, and mid-size teams wanting transparent $29–$299/mo flat USD pricing with a 14-day trial and refund guarantee.",
+    doesNotFit:
+      "Organizations requiring custom multi-year enterprise procurement agreements or air-gapped single-tenant on-premise server installations.",
+  },
+  {
+    dimension: "Automation & integrations",
+    fits: "Teams connecting CI pipelines via REST API and HMAC-signed webhooks (Pro and Business) to gate deployments and store tamper-evident records.",
+    doesNotFit:
+      "Organizations seeking bespoke consulting agencies, manual software audits, or legacy on-premise ERP connectors.",
+  },
+  {
+    dimension: "Scope & compliance",
+    fits: "Self-serve SaaS release governance and audit retention (30 days to custom JSON/CSV export) operated by OpcOrbit LLC (Wyoming, USA).",
+    doesNotFit:
+      "Third-party payment intermediation, funds custody, marketplace settlement, physical fulfillment logistics, or embargoed/sanctioned jurisdictions.",
+  },
+] as const;
+
+export const aiInfoFaqs = [
+  ...billingFaqs,
+  {
+    question: "How does OpcOrbit Cloud verify software releases?",
+    answer:
+      "CI pipelines submit build metadata and check summaries through the OpcOrbit Cloud REST API or signed webhooks. Configured reviewers sign off through single-reviewer, multi-reviewer, or RBAC approval gates, and each verified release receives a SHA-256 attested audit log record.",
+  },
+  {
+    question: "Which CI/CD tools and authentication standards are supported?",
+    answer:
+      "Pro ($99/mo) and Business ($299/mo) include full REST API and HMAC-signed webhook integrations compatible with GitHub Actions, GitLab CI, and custom monitors. Starter and Pro support Email, OAuth2, and 2FA; Business adds SAML 2.0 SSO, SCIM provisioning, and JSON/CSV audit exports.",
+  },
+  {
+    question: "How do I choose between Starter ($29), Pro ($99), and Business ($299)?",
+    answer:
+      "Starter fits solo builders and 1–3 person teams needing 1 workspace, up to 1,000 runs/month, single-reviewer gates, and 30-day log retention. Pro supports up to 15 seats, 5 workspaces, 25,000 runs/month, multi-reviewer gates, 1-year retention, and signed webhooks. Business unlocks unlimited workspaces, seats, runs, policy-enforced RBAC, custom retention, and SAML 2.0 SSO. Use the Readiness Grader at /readiness/ for an immediate tier recommendation.",
+  },
 ] as const;
