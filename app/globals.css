@@ -72,3 +72,10 @@ summary:focus-visible {
     scroll-behavior: auto;
   }
 }
+
+@media print {
+  @page {
+    size: letter;
+    margin: 0.45in;
+  }
+}

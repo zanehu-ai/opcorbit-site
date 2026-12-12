@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight, CheckCircle2, FileCheck2, KeyRound, Layers, ShieldCheck, Webhook } from "lucide-react";
 import { PricingSection } from "@/components/pricing-section";
 import { ProductPreview } from "@/components/product-preview";
-import { billingFaqs, site } from "@/lib/site";
+import { billingFaqs, cloudSoftwareJsonLd, site } from "@/lib/site";
 
 const capabilities = [
   {
@@ -55,6 +55,12 @@ const workflowSteps = [
 export default function HomePage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(cloudSoftwareJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <section className="border-b border-zinc-200 bg-gradient-to-b from-zinc-50/80 to-white">
         <div className="mx-auto w-full max-w-6xl px-4 pb-16 pt-14 sm:px-6 sm:pb-24 sm:pt-20">
           <div className="mx-auto max-w-3xl text-center">

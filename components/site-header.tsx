@@ -14,17 +14,34 @@ const navLinks = [
   { href: "/contact/", label: "Contact", match: "/contact" },
 ] as const;
 
+const tradeNavLinks = [
+  { href: "/trade/#workflow", label: "Workflow", match: "/trade/#workflow" },
+  { href: "/trade/#pilot", label: "4-Week Pilot", match: "/trade/#pilot" },
+  { href: "/trade/#acceptance", label: "Acceptance KPIs", match: "/trade/#acceptance" },
+  { href: "/trade/#boundaries", label: "Boundaries", match: "/trade/#boundaries" },
+  { href: "/trade/one-pager/", label: "1-Page SOW", match: "/trade/one-pager" },
+] as const;
+
 export function SiteHeader() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const isTradeRoute = pathname?.startsWith("/trade") ?? false;
+  const activeLinks = isTradeRoute ? tradeNavLinks : navLinks;
+  const brandHref = isTradeRoute ? "/trade/" : "/";
+  const ctaHref = isTradeRoute ? "/trade/#scope" : "/contact/?plan=pro";
+  const ctaLabel = isTradeRoute ? "Scope Paid Pilot" : "Start Free Trial";
 
   return (
-    <header className="sticky top-0 z-40 border-b border-zinc-200 bg-white/95 backdrop-blur">
+    <header
+      className={`sticky top-0 z-40 border-b border-zinc-200 bg-white/95 backdrop-blur ${
+        isTradeRoute ? "print:hidden" : ""
+      }`}
+    >
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link
-          href="/"
+          href={brandHref}
           className="flex shrink-0 items-center gap-2.5 rounded-md py-1"
-          aria-label="OpcOrbit home"
+          aria-label={isTradeRoute ? "OpcOrbit Trade Compliance home" : "OpcOrbit home"}
           onClick={() => setMobileOpen(false)}
         >
           <Image
@@ -46,8 +63,9 @@ export function SiteHeader() {
         </Link>
 
         <nav aria-label="Main navigation" className="hidden items-center gap-1 md:flex">
-          {navLinks.map((item) => {
-            const active = item.match !== "/#product" && pathname.startsWith(item.match);
+          {activeLinks.map((item) => {
+            const active =
+              !item.match.includes("#") && (pathname?.startsWith(item.match) ?? false);
             return (
               <Link
                 key={item.href}
@@ -67,10 +85,10 @@ export function SiteHeader() {
 
         <div className="hidden items-center gap-3 md:flex">
           <Link
-            href="/contact/?plan=pro"
+            href={ctaHref}
             className="inline-flex h-9 items-center justify-center rounded-lg bg-zinc-950 px-4 text-sm font-medium text-white transition-colors hover:bg-zinc-800"
           >
-            Start Free Trial
+            {ctaLabel}
           </Link>
         </div>
 
@@ -89,7 +107,7 @@ export function SiteHeader() {
       {mobileOpen ? (
         <div id="mobile-nav" className="border-t border-zinc-200 bg-white px-4 py-4 md:hidden">
           <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
-            {navLinks.map((item) => (
+            {activeLinks.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
@@ -100,11 +118,11 @@ export function SiteHeader() {
               </Link>
             ))}
             <Link
-              href="/contact/?plan=pro"
+              href={ctaHref}
               className="mt-2 inline-flex h-10 items-center justify-center rounded-lg bg-zinc-950 px-4 text-sm font-medium text-white hover:bg-zinc-800"
               onClick={() => setMobileOpen(false)}
             >
-              Start Free Trial
+              {ctaLabel}
             </Link>
           </nav>
         </div>

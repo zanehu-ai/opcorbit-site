@@ -12,6 +12,8 @@ const requiredPages = [
   "terms/index.html",
   "privacy/index.html",
   "refund/index.html",
+  "trade/index.html",
+  "trade/one-pager/index.html",
 ];
 
 const forbiddenTerms = [
@@ -41,6 +43,16 @@ const globalRequired = [
 ];
 
 const pricingRequired = ["$29", "$99", "$299", "OPCORBIT"];
+
+const tradeRequired = ["$2,500", "$750", "$1,000", "$850", "4-week"];
+
+const tradeForbiddenLeaks = [
+  { label: "$29", test: (raw, combinedLower) => raw.includes("$29") || combinedLower.includes("$29") },
+  { label: "/pricing/", test: (_raw, combinedLower) => combinedLower.includes("/pricing/") },
+  { label: '"lowPrice":"29"', test: (raw) => /"lowprice"\s*:\s*"29"/i.test(raw) },
+  { label: "Release Verification", test: (_raw, combinedLower) => combinedLower.includes("release verification") },
+  { label: "Workflow Automation", test: (_raw, combinedLower) => combinedLower.includes("workflow automation") },
+];
 
 function stripScriptAndStyle(html) {
   return html
@@ -105,6 +117,22 @@ function main() {
         if (!visibleText.includes(attributionToken)) {
           failures.push(`[${relPath}] missing required Dark Funnel attribution UI: "${attributionToken}"`);
         }
+      }
+    }
+
+    if (relPath.startsWith("trade/")) {
+      for (const leak of tradeForbiddenLeaks) {
+        if (leak.test(rawHtml, combinedLower)) {
+          failures.push(`[${relPath}] leaked DevOps/pricing token: ${leak.label}`);
+        }
+      }
+      for (const token of tradeRequired) {
+        if (!visibleText.includes(token)) {
+          failures.push(`[${relPath}] missing required Trade Compliance token: "${token}"`);
+        }
+      }
+      if (!/"lowPrice"\s*:\s*"750"/i.test(rawHtml)) {
+        failures.push(`[${relPath}] missing expected Trade JSON-LD lowPrice "750"`);
       }
     }
   }

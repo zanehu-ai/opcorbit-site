@@ -233,3 +233,40 @@ export const aiInfoFaqs = [
       "Starter fits solo builders and 1–3 person teams needing 1 workspace, up to 1,000 runs/month, single-reviewer gates, and 30-day log retention. Pro supports up to 15 seats, 5 workspaces, 25,000 runs/month, multi-reviewer gates, 1-year retention, and signed webhooks. Business unlocks unlimited workspaces, seats, runs, policy-enforced RBAC, custom retention, and SAML 2.0 SSO. Use the Readiness Grader at /readiness/ for an immediate tier recommendation.",
   },
 ] as const;
+
+export const cloudSoftwareJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": `${site.origin}/#software`,
+  name: site.productName,
+  applicationCategory: "DeveloperApplication",
+  operatingSystem: "Web, Cloud SaaS",
+  url: site.origin,
+  description: site.description,
+  provider: {
+    "@id": `${site.origin}/#organization`,
+  },
+  offers: {
+    "@type": "AggregateOffer",
+    priceCurrency: "USD",
+    lowPrice: "29",
+    highPrice: "299",
+    offerCount: String(pricingPlans.length),
+    offers: pricingPlans.map((plan) => ({
+      "@type": "Offer",
+      name: `${site.productName} ${plan.name}`,
+      price: String(plan.monthlyPrice),
+      priceCurrency: "USD",
+      url: `${site.origin}/pricing/`,
+      description: plan.tagline,
+    })),
+  },
+  featureList: [
+    "Multi-workspace governance and role-based access control (RBAC)",
+    "Structured single-reviewer, multi-reviewer, and policy-enforced approval gates",
+    "SHA-256 immutable release verification and audit logs",
+    "REST API and HMAC-signed webhooks for CI/CD pipelines",
+    "SAML 2.0 SSO, SCIM, and JSON/CSV audit export (Business plan)",
+  ],
+  termsOfService: `${site.origin}/terms/`,
+};

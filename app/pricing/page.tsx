@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PricingSection } from "@/components/pricing-section";
-import { comparisonRows, site } from "@/lib/site";
+import { cloudSoftwareJsonLd, comparisonRows, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Pricing",
@@ -15,6 +15,12 @@ export const metadata: Metadata = {
 export default function PricingPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(cloudSoftwareJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <section className="border-b border-zinc-200 bg-zinc-50/70">
         <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
           <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
