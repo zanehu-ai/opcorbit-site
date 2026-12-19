@@ -15,7 +15,7 @@ export default function TermsPage() {
   return (
     <LegalPage
       title="Terms of Service"
-      summary="These Terms of Service govern your access to and subscription for OpcOrbit Cloud software services provided by OpcOrbit LLC."
+      summary="These Terms of Service govern your access to and subscription for OpcOrbit Cloud and other proprietary B2B SaaS products operated by OpcOrbit LLC."
     >
       <section className="space-y-3">
         <h2 className="text-xl font-semibold text-zinc-950">1. Contracting Entity &amp; Scope of Service</h2>

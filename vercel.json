@@ -14,6 +14,12 @@
       "permanent": false
     },
     {
+      "source": "/",
+      "has": [{ "type": "host", "value": "trade.opcorbit.com" }],
+      "destination": "https://www.opcorbit.com/trade/",
+      "permanent": false
+    },
+    {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "trade.opcorbit.com" }],
       "destination": "https://www.opcorbit.com/trade/",
