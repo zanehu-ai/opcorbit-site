@@ -8,6 +8,7 @@ import { useState } from "react";
 
 const navLinks = [
   { href: "/#product", label: "Product", match: "/#product" },
+  { href: "/#products", label: "Products", match: "/#products" },
   { href: "/pricing/", label: "Pricing", match: "/pricing" },
   { href: "/readiness/", label: "Readiness Grader", match: "/readiness" },
   { href: "/ai-info/", label: "AI Info", match: "/ai-info" },
@@ -71,7 +72,7 @@ export function SiteHeader() {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-medium transition-colors lg:px-3.5 ${
+                className={`whitespace-nowrap rounded-lg px-2 py-2 text-sm font-medium transition-colors lg:px-3.5 ${
                   active
                     ? "bg-zinc-100 text-zinc-950"
                     : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950"

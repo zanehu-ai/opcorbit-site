@@ -1,5 +1,16 @@
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, FileCheck2, KeyRound, Layers, ShieldCheck, Webhook } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  CheckCircle2,
+  FileCheck2,
+  FileSearch,
+  KeyRound,
+  Layers,
+  ShieldCheck,
+  Users,
+  Webhook,
+} from "lucide-react";
 import { PricingSection } from "@/components/pricing-section";
 import { ProductPreview } from "@/components/product-preview";
 import { billingFaqs, cloudSoftwareJsonLd, site } from "@/lib/site";
@@ -169,6 +180,96 @@ export default function HomePage() {
       </section>
 
       <PricingSection headingAs="h2" />
+
+      <section id="products" className="border-t border-zinc-200 bg-white">
+        <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
+              Product Suite
+            </p>
+            <h2 className="mt-2 text-3xl font-semibold tracking-tight text-zinc-950 sm:text-4xl">
+              Products Operated by {site.legalEntity}
+            </h2>
+            <p className="mt-3 text-base leading-7 text-zinc-600">
+              Proprietary B2B SaaS software products designed, operated, and licensed by{" "}
+              {site.legalEntity} with zero funds custody and no physical fulfillment.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            <article className="flex flex-col rounded-2xl border border-zinc-200 bg-white p-6 transition-colors hover:border-zinc-300">
+              <div className="flex items-start justify-between gap-3">
+                <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-200 bg-zinc-50 text-zinc-950">
+                  <Layers className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <span className="rounded-full border border-zinc-200 bg-zinc-50 px-2.5 py-0.5 font-mono text-[11px] font-medium text-zinc-700">
+                  www.opcorbit.com
+                </span>
+              </div>
+              <h3 className="mt-4 text-lg font-semibold text-zinc-950">OpcOrbit Cloud</h3>
+              <p className="mt-2 flex-1 text-sm leading-6 text-zinc-600">
+                Current platform for workflow automation, structured approval gates, and SHA-256 release
+                verification ($29&ndash;$299/mo USD).
+              </p>
+              <Link
+                href="/pricing/"
+                className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-zinc-950 hover:underline underline-offset-4"
+              >
+                <span>View Cloud Pricing</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </article>
+
+            <article className="flex flex-col rounded-2xl border border-zinc-200 bg-white p-6 transition-colors hover:border-zinc-300">
+              <div className="flex items-start justify-between gap-3">
+                <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-200 bg-zinc-50 text-zinc-950">
+                  <FileSearch className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <span className="rounded-full border border-zinc-200 bg-zinc-50 px-2.5 py-0.5 font-mono text-[11px] font-medium text-zinc-700">
+                  trade.opcorbit.com
+                </span>
+              </div>
+              <h3 className="mt-4 text-lg font-semibold text-zinc-950">OpcOrbit Trade</h3>
+              <p className="mt-2 flex-1 text-sm leading-6 text-zinc-600">
+                Pre-shipment export document verification SaaS (CI, PL, CO, SI, and HS rule
+                reconciliation). Strictly software-only.
+              </p>
+              <Link
+                href="/trade/"
+                className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-zinc-950 hover:underline underline-offset-4"
+              >
+                <span>Explore Trade</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </article>
+
+            <article className="flex flex-col rounded-2xl border border-zinc-200 bg-white p-6 transition-colors hover:border-zinc-300">
+              <div className="flex items-start justify-between gap-3">
+                <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-200 bg-zinc-50 text-zinc-950">
+                  <Users className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <span className="rounded-full border border-zinc-200 bg-zinc-50 px-2.5 py-0.5 font-mono text-[11px] font-medium text-zinc-700">
+                  stargate.opcorbit.com
+                </span>
+              </div>
+              <h3 className="mt-4 text-lg font-semibold text-zinc-950">StarGate &middot; OpcOrbit</h3>
+              <p className="mt-2 flex-1 text-sm leading-6 text-zinc-600">
+                Zero-custody paid-community membership access &amp; retention automation SaaS ($49/mo
+                flat license; 0% revenue share; creators connect their own billing).
+              </p>
+              <a
+                href="https://stargate.opcorbit.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-zinc-950 hover:underline underline-offset-4"
+              >
+                <span>Visit StarGate</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
 
       <section className="border-t border-zinc-200 bg-zinc-50/70">
         <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-20">

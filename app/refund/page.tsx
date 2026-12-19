@@ -129,6 +129,21 @@ export default function RefundPage() {
           business day.
         </p>
       </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold text-zinc-950">
+          7. Other OpcOrbit LLC Products &amp; Written SOW Pilots
+        </h2>
+        <p>
+          The 14-day unconditional full refund guarantee and Stripe billing process above apply to self-serve{" "}
+          <strong>{site.productName}</strong> subscriptions (Starter at $29/month, Pro at $99/month, and
+          Business at $299/month, or annual equivalents). Fixed-scope pilots governed by a signed written
+          Statement of Work (SOW)&mdash;such as OpcOrbit Trade Compliance paid pilots&mdash;follow the
+          acceptance, credit, and refund terms in that signed SOW. Standalone software subscriptions sold
+          through a third-party Merchant of Record (such as StarGate &middot; OpcOrbit) are governed by the
+          refund and cancellation policy published on that product&apos;s website and checkout.
+        </p>
+      </section>
     </LegalPage>
   );
 }

@@ -23,7 +23,10 @@ export default function TermsPage() {
           {site.productName} (&ldquo;Service&rdquo;) is a cloud-hosted Software-as-a-Service (SaaS) platform
           developed, owned, and operated by <strong>{site.legalEntity}</strong>, a Wyoming limited liability
           company with its principal registered address at {site.registeredAddress} (&ldquo;OpcOrbit&rdquo;,
-          &ldquo;we&rdquo;, or &ldquo;us&rdquo;).
+          &ldquo;we&rdquo;, or &ldquo;us&rdquo;). These Terms govern {site.productName} and other proprietary
+          B2B SaaS products operated by {site.legalEntity} (such as OpcOrbit Trade Compliance and StarGate
+          &middot; OpcOrbit), subject to the applicable pricing page, Merchant of Record checkout terms, or
+          written Statement of Work (SOW).
         </p>
         <p>
           OpcOrbit exclusively licenses access to its proprietary software platform for workflow automation,
@@ -49,10 +52,15 @@ export default function TermsPage() {
       <section className="space-y-3">
         <h2 className="text-xl font-semibold text-zinc-950">3. Subscriptions, Billing &amp; Renewal</h2>
         <p>
-          Paid plans (Starter at $29/month, Pro at $99/month, and Business at $299/month, or discounted
-          annual equivalents) are billed in advance in United States Dollars (USD) through our payment
-          processor, Stripe. Charges appear on your card or bank statement under the descriptor{" "}
+          Paid {site.productName} plans (Starter at $29/month, Pro at $99/month, and Business at $299/month,
+          or discounted annual equivalents) are billed in advance in United States Dollars (USD) through our
+          payment processor, Stripe. Charges appear on your card or bank statement under the descriptor{" "}
           <span className="font-mono font-medium text-zinc-950">{site.statementDescriptor}</span>.
+        </p>
+        <p>
+          Other proprietary B2B SaaS products operated by {site.legalEntity} (such as OpcOrbit Trade
+          Compliance and StarGate &middot; OpcOrbit) are billed according to the applicable pricing page,
+          Merchant of Record checkout terms, or written Statement of Work (SOW).
         </p>
         <p>
           Unless canceled before the end of your current billing period, subscriptions automatically renew for
