@@ -112,8 +112,9 @@ export default function RefundPage() {
       <section className="space-y-3">
         <h2 className="text-xl font-semibold text-zinc-950">6. Billing Descriptor &amp; Dispute Resolution</h2>
         <p>
-          All charges from {site.legalEntity} appear on credit card and bank statements as{" "}
-          <span className="font-mono font-medium text-zinc-950">{site.statementDescriptor}</span>. If you
+          All direct Stripe charges from {site.legalEntity} appear on credit card and bank statements as{" "}
+          <span className="font-mono font-medium text-zinc-950">{site.statementDescriptor}</span> (third-party
+          Merchant of Record charges display that provider&apos;s descriptor). If you
           spot an unfamiliar charge or have any billing concern, please contact{" "}
           <a
             href={`mailto:${site.supportEmail}`}
