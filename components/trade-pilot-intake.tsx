@@ -130,7 +130,7 @@ export function TradePilotIntake() {
             type="text"
             value={name}
             onChange={(event) => setName(event.target.value)}
-            placeholder="David Emerson"
+            placeholder="Alex Chen"
             className="mt-1.5 h-10 w-full rounded-xl border border-zinc-300 bg-white px-3 text-sm text-zinc-950 placeholder:text-zinc-400"
           />
         </div>
@@ -191,7 +191,7 @@ export function TradePilotIntake() {
             rows={3}
             value={notes}
             onChange={(event) => setNotes(event.target.value)}
-            placeholder="Share your upstream system (e.g. Bundle, NetSuite, Excel/PDF intake) and target lanes..."
+            placeholder="Share your upstream system (e.g. your existing TMS / ERP, NetSuite, Excel/PDF intake) and target lanes..."
             className="mt-1.5 w-full rounded-xl border border-zinc-300 bg-white p-3 text-sm text-zinc-950 placeholder:text-zinc-400"
           />
         </div>

@@ -1,6 +1,24 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
+    {
+      "source": "/one-pager",
+      "has": [{ "type": "host", "value": "trade.opcorbit.com" }],
+      "destination": "https://www.opcorbit.com/trade/one-pager/",
+      "permanent": false
+    },
+    {
+      "source": "/one-pager/",
+      "has": [{ "type": "host", "value": "trade.opcorbit.com" }],
+      "destination": "https://www.opcorbit.com/trade/one-pager/",
+      "permanent": false
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "trade.opcorbit.com" }],
+      "destination": "https://www.opcorbit.com/trade/",
+      "permanent": false
+    },
     { "source": "/dev", "destination": "/", "permanent": true },
     { "source": "/dev/", "destination": "/", "permanent": true },
     { "source": "/outbound", "destination": "/", "permanent": true },

@@ -136,7 +136,7 @@ export const tradeBoundaries: readonly TradeBoundaryRow[] = [
   {
     dimension: "Control Tower Relationship",
     inScope:
-      "Neutral pre-shipment software gate upstream of your existing control tower (complements platforms such as Bundle) before export shipments hit gate-in.",
+      "Neutral pre-shipment software gate upstream of your existing TMS / ERP or control tower before export shipments hit gate-in.",
     outOfScope:
       "Does not replace post-shipment visibility towers, warehouse WMS, or carrier booking systems.",
   },
