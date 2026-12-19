@@ -14,7 +14,19 @@
       "permanent": false
     },
     {
+      "source": "/trade/one-pager/",
+      "has": [{ "type": "host", "value": "trade.opcorbit.com" }],
+      "destination": "https://www.opcorbit.com/trade/one-pager/",
+      "permanent": false
+    },
+    {
       "source": "/",
+      "has": [{ "type": "host", "value": "trade.opcorbit.com" }],
+      "destination": "https://www.opcorbit.com/trade/",
+      "permanent": false
+    },
+    {
+      "source": "/:path+/",
       "has": [{ "type": "host", "value": "trade.opcorbit.com" }],
       "destination": "https://www.opcorbit.com/trade/",
       "permanent": false
