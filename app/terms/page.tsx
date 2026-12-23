@@ -22,7 +22,7 @@ export default function TermsPage() {
         <p>
           {site.productName} (&ldquo;Service&rdquo;) is a cloud-hosted Software-as-a-Service (SaaS) platform
           developed, owned, and operated by <strong>{site.legalEntity}</strong>, a Wyoming limited liability
-          company with its principal registered address at {site.registeredAddress} (&ldquo;OpcOrbit&rdquo;,
+          company with its registered address at {site.registeredAddress} (&ldquo;OpcOrbit&rdquo;,
           &ldquo;we&rdquo;, or &ldquo;us&rdquo;). These Terms govern {site.productName} and other proprietary
           B2B SaaS products operated by {site.legalEntity} (such as OpcOrbit Trade Compliance and StarGate
           &middot; OpcOrbit), subject to the applicable pricing page, Merchant of Record checkout terms, or

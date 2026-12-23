@@ -157,7 +157,7 @@ export const tradeBoundaries: readonly TradeBoundaryRow[] = [
   {
     dimension: "Legal Entity & Sanctions Posture",
     inScope:
-      "Direct USD software licensing with OpcOrbit LLC (Sheridan, Wyoming, USA; statement descriptor OPCORBIT).",
+      "Direct USD software licensing with OpcOrbit LLC (registered in Wyoming, USA; statement descriptor OPCORBIT).",
     outOfScope:
       "Strict U.S. OFAC compliance; does not serve embargoed or sanctioned jurisdictions or restricted regional corridors.",
   },
@@ -187,7 +187,7 @@ export const tradeFaqs = [
   {
     question: "What are your legal, billing, and compliance boundaries?",
     answer:
-      "OpcOrbit LLC is a Wyoming, United States software company. All fees are billed in USD under statement descriptor OPCORBIT. OpcOrbit does not broker customs entries, manage physical logistics, hold third-party funds, or serve U.S. OFAC embargoed or sanctioned jurisdictions.",
+      "OpcOrbit LLC is a software company registered in Wyoming, USA. All fees are billed in USD under statement descriptor OPCORBIT. OpcOrbit does not broker customs entries, manage physical logistics, hold third-party funds, or serve U.S. OFAC embargoed or sanctioned jurisdictions.",
   },
 ] as const;
 

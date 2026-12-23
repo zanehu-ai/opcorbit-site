@@ -31,6 +31,8 @@ const forbiddenTerms = [
   "done-for-you",
   "[to confirm]",
   "32 n gould st",
+  "wyoming-based",
+  "principal registered address",
 ];
 
 const globalRequired = [

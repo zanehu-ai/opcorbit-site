@@ -297,7 +297,7 @@ export default function HomePage() {
                 Ready to standardize your team&apos;s release workflows?
               </h3>
               <p className="mt-2 text-sm leading-6 text-zinc-300">
-                Start a 14-day free trial or reach our Wyoming-based SaaS support team at{" "}
+                Start a 14-day free trial or contact support at{" "}
                 <a href={`mailto:${site.supportEmail}`} className="underline underline-offset-4">
                   {site.supportEmail}
                 </a>
