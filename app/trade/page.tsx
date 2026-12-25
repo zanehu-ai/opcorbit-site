@@ -456,7 +456,7 @@ export default function TradePage() {
               <div className="flex items-start gap-3">
                 <Building2 className="mt-0.5 h-5 w-5 shrink-0 text-zinc-900" aria-hidden="true" />
                 <div>
-                  <h3 className="text-sm font-semibold text-zinc-950">U.S. Software Operator</h3>
+                  <h3 className="text-sm font-semibold text-zinc-950">Software Operator (registered in Wyoming)</h3>
                   <p className="mt-1 text-sm text-zinc-700">{site.legalEntity}</p>
                   <p className="text-xs leading-5 text-zinc-600">{site.registeredAddress}</p>
                 </div>
